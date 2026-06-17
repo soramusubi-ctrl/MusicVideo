@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ff" />
+    <title>Lyrica - 言葉を映像に</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&family=RocknRoll+One&family=Shippori+Mincho:wght@600;700&family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="Lyrica ホーム">
+        <span class="logo-mark">✦</span>
+        <span>Lyrica</span>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="#how">使い方</a>
+        <a href="#studio">スタジオ</a>
+        <button class="nav-cta" data-scroll-studio>今すぐつくる</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Lyrics become cinema <span></span></p>
+          <h1>あなたの<span>言葉</span>が、<br />映像になる。</h1>
+          <p class="lead">歌詞を入力して、作柄を選ぶだけ。<br />AIが10枚の美しいMVイメージを描きます。</p>
+          <button class="primary-button" data-scroll-studio>
+            MVをつくりはじめる
+            <span>→</span>
+          </button>
+          <div class="hero-note">
+            <div class="avatar-stack"><i></i><i></i><i></i></div>
+            <span><strong>2,840曲</strong>の物語が生まれました</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="生成イメージのプレビュー">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card card-back"><span>02</span></div>
+          <div class="art-card card-mid"><span>06</span></div>
+          <div class="art-card card-front">
+            <span>10</span>
+            <p>この歌が<br />そっと照らしてくれる</p>
+          </div>
+          <div class="floating-note note-one">♪</div>
+          <div class="floating-note note-two">♫</div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how">
+        <div class="section-heading">
+          <p>Simple flow</p>
+          <h2>たった3ステップで、<span>MVの世界へ</span></h2>
+        </div>
+        <div class="steps">
+          <article><b>01</b><div class="step-icon">⌑</div><h3>歌詞を入れる</h3><p>あなたの曲の言葉を<br />自由に貼り付けます。</p></article>
+          <div class="step-line">••••• →</div>
+          <article><b>02</b><div class="step-icon">◫</div><h3>作柄を選ぶ</h3><p>曲に合う映像の<br />世界観を選びます。</p></article>
+          <div class="step-line">••••• →</div>
+          <article><b>03</b><div class="step-icon">▷</div><h3>10枚が生まれる</h3><p>歌詞の流れに沿った<br />イメージが完成します。</p></article>
+        </div>
+      </section>
+
+      <section class="studio-section" id="studio">
+        <div class="section-heading">
+          <p>Creative studio</p>
+          <h2>あなたの曲を、<span>ひとつの物語に</span></h2>
+        </div>
+
+        <div class="studio-shell">
+          <div class="progress" aria-label="作成ステップ">
+            <button class="progress-step active" data-step-target="1"><span>1</span>歌詞</button>
+            <i></i>
+            <button class="progress-step" data-step-target="2"><span>2</span>作柄</button>
+            <i></i>
+            <button class="progress-step" data-step-target="3"><span>3</span>イメージ</button>
+          </div>
+
+          <div class="studio-panel active" data-panel="1">
+            <div class="panel-copy">
+              <span class="panel-kicker">STEP 01</span>
+              <h3>歌詞を貼り付ける</h3>
+              <p>AIが言葉の温度や情景を読み取り、10のシーンに分けます。</p>
+              <div class="tip"><span>✦</span><p>改行ごとにシーンが変わります。印象的なフレーズを1行ずつ入力するのがおすすめです。</p></div>
+            </div>
+            <div class="lyric-editor">
+              <div class="editor-top"><span>lyrics.txt</span><button id="sampleButton">サンプルを使う</button></div>
+              <textarea id="lyricsInput" maxlength="500" placeholder="ここに歌詞を入力してください">夜の隙間に　星がこぼれた
+君の声が　風を連れてくる
+遠く離れても　つながっているよ
+この想いは　消えない光
+
+歩き出そう　明日へ向かって
+涙さえ　きっと宝物になる
+信じてるよ　未来の私たちを
+この歌が　そっと照らしてくれる</textarea>
+              <div class="editor-bottom"><span>8 scenes detected</span><span id="charCount">126 / 500</span></div>
+            </div>
+            <button class="panel-next" data-next="2">作柄を選ぶ <span>→</span></button>
+          </div>
+
+          <div class="studio-panel" data-panel="2">
+            <div class="panel-copy">
+              <span class="panel-kicker">STEP 02</span>
+              <h3>作柄を選ぶ</h3>
+              <p>歌詞の世界観にいちばん近いビジュアルスタイルを選びます。</p>
+            </div>
+            <div class="style-grid" id="styleGrid">
+              <button class="style-card selected" data-style="淡彩シネマ"><div class="style-preview style-cinema"></div><span>淡彩シネマ</span><small>静かな夕暮れと空気感</small></button>
+              <button class="style-card" data-style="ネオンの夢"><div class="style-preview style-neon"></div><span>ネオンの夢</span><small>鮮やかな夜の都市</small></button>
+              <button class="style-card" data-style="やわらかな水彩"><div class="style-preview style-water"></div><span>やわらかな水彩</span><small>透明感のある優しい色</small></button>
+              <button class="style-card" data-style="静かなモノクロ"><div class="style-preview style-mono"></div><span>静かなモノクロ</span><small>光と影だけの物語</small></button>
+            </div>
+            <div class="font-picker">
+              <div class="font-picker-heading"><span>文字フォント</span><small id="selectedFontLabel">Noto Serif JP</small></div>
+              <div class="font-options" id="fontOptions">
+                <button class="font-option selected" aria-label="Noto Serif JP" data-font="'Noto Serif JP', serif" data-font-name="Noto Serif JP" style="--preview-font:'Noto Serif JP',serif">星がこぼれた</button>
+                <button class="font-option" aria-label="しっぽり明朝" data-font="'Shippori Mincho', serif" data-font-name="しっぽり明朝" style="--preview-font:'Shippori Mincho',serif">星がこぼれた</button>
+                <button class="font-option" aria-label="解星デコール" data-font="'Kaisei Decol', serif" data-font-name="解星デコール" style="--preview-font:'Kaisei Decol',serif">星がこぼれた</button>
+                <button class="font-option" aria-label="Noto Sans JP" data-font="'Noto Sans JP', sans-serif" data-font-name="Noto Sans JP" style="--preview-font:'Noto Sans JP',sans-serif">星がこぼれた</button>
+                <button class="font-option" aria-label="小杉丸" data-font="'Kosugi Maru', sans-serif" data-font-name="小杉丸" style="--preview-font:'Kosugi Maru',sans-serif">星がこぼれた</button>
+                <button class="font-option" aria-label="M PLUS Rounded" data-font="'M PLUS Rounded 1c', sans-serif" data-font-name="M PLUS Rounded" style="--preview-font:'M PLUS Rounded 1c',sans-serif">星がこぼれた</button>
+                <button class="font-option" aria-label="Kiwi Maru" data-font="'Kiwi Maru', serif" data-font-name="Kiwi Maru" style="--preview-font:'Kiwi Maru',serif">星がこぼれた</button>
+                <button class="font-option" aria-label="Zen Kurenaido" data-font="'Zen Kurenaido', sans-serif" data-font-name="Zen Kurenaido" style="--preview-font:'Zen Kurenaido',sans-serif">星がこぼれた</button>
+                <button class="font-option" aria-label="Yomogi" data-font="'Yomogi', cursive" data-font-name="Yomogi" style="--preview-font:'Yomogi',cursive">星がこぼれた</button>
+                <button class="font-option" aria-label="RocknRoll One" data-font="'RocknRoll One', sans-serif" data-font-name="RocknRoll One" style="--preview-font:'RocknRoll One',sans-serif">星がこぼれた</button>
+              </div>
+            </div>
+            <button class="panel-next" data-next="3">10枚を生成する <span>✦</span></button>
+          </div>
+
+          <div class="studio-panel" data-panel="3">
+            <div class="result-header">
+              <div><span class="panel-kicker">STEP 03</span><h3>MVイメージができました</h3></div>
+              <button class="ghost-button" id="regenerateButton">↻ 再生成</button>
+            </div>
+            <div class="result-grid" id="resultGrid"></div>
+            <div class="result-actions"><button class="ghost-button" data-next="1">歌詞を編集</button><button class="primary-button" id="downloadButton">作品を保存 <span>↓</span></button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="logo" href="#"><span class="logo-mark">✦</span><span>Lyrica</span></a>
+      <p>言葉から、まだ見ぬ景色へ。</p>
+      <span>© 2026 Lyrica</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
